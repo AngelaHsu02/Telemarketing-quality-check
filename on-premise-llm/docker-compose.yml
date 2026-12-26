@@ -1,0 +1,31 @@
+services:
+  on-premise-llm:
+    build: .
+    image: on-premise-llm:gemma-3-27b
+    # gemma-3-27b-vllm-0-12-0
+    # image: ministral-3-14b-vllm-0-12-0
+    container_name: gemma-3-27b-vllm-0-19-1
+    command: --model='/mnt/model/gemma-3-27b-it-qat-compressed-tensors' --gpu-memory-utilization=0.62 --max-model-len=3072 --max-num-seqs=1 --dtype=bfloat16 --enforce-eager --language-model-only # --max-num-seqs=3 --max-num-batched-tokens=4096 --enable-prefix-caching --enable-chunked-prefill
+    runtime: nvidia
+    environment:
+      TRANSFORMERS_OFFLINE: '1'
+      HF_DATASET_OFFLINE: '1'
+      # VLLM_ENABLE_CUDA_COMPATIBILITY: '1'
+      # NVIDIA_VISIBLE_DEVICES: all
+    restart: always #只要 Docker 服務（Docker Desktop）啟動，Docker 就會自動把這個 Container 跑起來
+    ipc: host
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [ gpu ]
+              device_ids: [ '0' ]
+    networks:
+      - aiqa_net
+
+networks:
+  aiqa_net:
+    external: true

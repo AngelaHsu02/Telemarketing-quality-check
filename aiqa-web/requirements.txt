@@ -1,0 +1,18 @@
+streamlit==1.38.0
+python-dotenv==1.0.1
+pandas==2.2.2
+numpy==1.26.4
+pyarrow==25.0.1
+openpyxl==3.1.5
+requests==2.32.3
+
+# 音檔處理 (僅保留 lightweight 的 pydub 用於時長計算)
+pydub==0.25.1
+
+# Azure API
+openai==1.58.1
+opencc-python-reimplemented==0.1.7
+google-generativeai
+
+# Google Cloud Storage
+google-cloud-storage

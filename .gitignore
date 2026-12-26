@@ -1,0 +1,40 @@
+# Secrets — only .env.example is committed
+.env
+.env.*
+!.env.example
+secrets/
+certs/
+*.pem
+*.crt
+*.key
+
+# Runtime data: recordings, transcripts, QA results (contain customer PII)
+data/
+logs/
+logs_cmd/
+*.log
+
+# Large binaries / third-party assets (download per README)
+vendor/
+models/
+assets/
+*.pt
+*.safetensors
+
+# Host-specific ops records
+ops/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+myvenv/
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

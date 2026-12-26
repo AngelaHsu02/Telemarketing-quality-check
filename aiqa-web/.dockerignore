@@ -1,0 +1,10 @@
+data/
+logs/
+logs_cmd/
+vendor/
+__pycache__/
+*.pyc
+.env
+.git
+.venv
+venv

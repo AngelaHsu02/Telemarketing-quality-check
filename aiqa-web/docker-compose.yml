@@ -1,0 +1,26 @@
+services:
+  code_v3_container:
+    build: .
+    image: aiqa_v3
+    container_name: aiqa_v3
+    restart: unless-stopped
+    ports:
+      - "8501:8501" # 把本機的 8501 port 對應到 Container 的 8501（Streamlit 用）
+      - "8503:8503" # 把本機的 8503 port 對應到 Container 的 8503（File Server 用）
+    environment:
+      # Tell Streamlit not to open a browser window inside the container
+      - STREAMLIT_BROWSER_SERVER_ADDRESS=0.0.0.0 # 讓 Streamlit 接受外部連線
+      - STREAMLIT_SERVER_HEADLESS=true # 關閉自動開瀏覽器
+      - WHISPER_SERVICE_URL=http://whisper-service:9001 # Whisper 服務位置
+      - GEMMA_API_URL=http://on-premise-llm:8000/v1/chat/completions # Gemma 服務位置
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./.env:/app/.env
+      - ./app:/app/app
+    networks:
+      - aiqa_net
+
+networks:
+  aiqa_net:
+    external: true # 這個網路是外部已建好的，不要自己新建

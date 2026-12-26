@@ -1,0 +1,7 @@
+# .dockerignore
+.git
+.gitignore
+*.md
+.DS_Store
+# 暫時排除大型模型檔案
+# models/

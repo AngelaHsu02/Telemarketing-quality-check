@@ -1,0 +1,33 @@
+services:
+  whisper-service:
+    build: .
+    image: whisper-large-v3-cu128
+    container_name: whisper-large-v3-cu128
+    restart: unless-stopped
+    ports:
+      - "9001:9001"
+    environment:
+      - WHISPER_GPU_INDEX=0
+      - WHISPER_MIN_FREE_VRAM_GB=9
+      - WHISPER_VRAM_WAIT_TIMEOUT_SEC=600
+      - WHISPER_VRAM_POLL_SEC=10
+      - USE_GCS=false
+    volumes:
+      # 與前端共享的 data 資料夾
+      - ../aiqa-web/data:/app/data
+      # 使用前端的 vendor 資料夾來讀取 large-v3.pt 模型
+      - ../aiqa-web/vendor:/app/vendor
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
+    networks:
+      - aiqa_net
+    # ── [方案A] CPU 模式期間，保留 GPU 預約設定（方案C恢復時直接啟用）──
+
+networks:
+  aiqa_net:
+    external: true

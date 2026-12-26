@@ -1,0 +1,19 @@
+fastapi==0.111.0
+uvicorn==0.30.1
+pydantic==2.7.4
+python-dotenv==1.0.1
+requests==2.32.3
+pydub==0.25.1
+opencc-python-reimplemented==0.1.7
+google-cloud-storage
+pynvml==11.5.0
+numpy==1.26.4
+librosa==0.10.2
+soundfile==0.12.1
+noisereduce==3.0.2
+
+# Whisper dependencies (installed manually to avoid triton version check conflicts)
+numba
+tqdm
+more-itertools
+tiktoken
